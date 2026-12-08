@@ -55,13 +55,14 @@ data "aws_iam_policy_document" "catalog_bucket_access" {
 }
 
 module "catalog_bucket" {
-  source        = "github.com/chanzuckerberg/cztack//aws-s3-private-bucket?ref=v0.60.1"
-  bucket_name   = local.bucket_name
-  bucket_policy = data.aws_iam_policy_document.catalog_bucket_access.json
-  project       = var.tags.project
-  env           = var.tags.env
-  service       = var.tags.service
-  owner         = var.tags.owner
+  source          = "github.com/chanzuckerberg/cztack//aws-s3-private-bucket?ref=v0.60.1"
+  bucket_name     = local.bucket_name
+  bucket_policy   = data.aws_iam_policy_document.catalog_bucket_access.json
+  project         = var.tags.project
+  env             = var.tags.env
+  service         = var.tags.service
+  owner           = var.tags.owner
+  lifecycle_rules = []
 }
 
 ## Databricks external location and IAM
