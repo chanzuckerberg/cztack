@@ -30,4 +30,5 @@ module "databricks_bucket" {
   service          = var.service
   owner            = var.owner
   object_ownership = var.object_ownership
+  lifecycle_rules  = []
 }
