@@ -109,28 +109,3 @@ variable "catalogs" {
     EOT
   }
 }
-
-variable "lifecycle_rules" {
-  description = "Lifecycle rules for the bucket this module creates, passed to aws-s3-private-bucket. The default is aws-s3-private-bucket's own default rule, so existing callers see no change. Pass [] to stop managing the bucket's lifecycle configuration in Terraform (with AWS provider >= 4 the live rules stay until something else replaces them)."
-  type        = any
-  default = [
-    {
-      enabled = true
-
-      expiration = {
-        expired_object_delete_marker = true
-      }
-
-      noncurrent_version_transition = {
-        days          = 30
-        storage_class = "STANDARD_IA"
-      }
-
-      noncurrent_version_expiration = {
-        days = 365
-      }
-
-      abort_incomplete_multipart_upload_days = 7
-    }
-  ]
-}

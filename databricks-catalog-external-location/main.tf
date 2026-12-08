@@ -62,7 +62,7 @@ module "catalog_bucket" {
   env             = var.tags.env
   service         = var.tags.service
   owner           = var.tags.owner
-  lifecycle_rules = var.lifecycle_rules
+  lifecycle_rules = []
 }
 
 ## Databricks external location and IAM
