@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.0](https://github.com/chanzuckerberg/cztack/compare/databricks-s3-volume-v0.4.0...databricks-s3-volume-v0.5.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **databricks:** aws-s3-private-bucket's lifecycle_rules now defaults to [] and is deprecated. Lifecycle configuration is managed by the Nautilus S3 lifecycle management service.
+
+### Features
+
+* **databricks:** AID-149 - Databricks bucket modules create buckets with no lifecycle rule ([#959](https://github.com/chanzuckerberg/cztack/issues/959)) ([c60e8e3](https://github.com/chanzuckerberg/cztack/commit/c60e8e35954be755b5036ce78cb4082d8d8669fc))
+
 ## [0.4.0](https://github.com/chanzuckerberg/cztack/compare/databricks-s3-volume-v0.3.0...databricks-s3-volume-v0.4.0) (2026-11-03)
 
 
