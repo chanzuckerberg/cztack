@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.136.0](https://github.com/chanzuckerberg/cztack/compare/v0.135.3...v0.136.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* the snowflake-*-grant-all modules have been removed.
+* **aws-s3-private-bucket:** aws-s3-private-bucket's lifecycle_rules now defaults to [] and is deprecated. On bump, new buckets get no lifecycle rule; existing buckets keep their live rule until the LMS replaces it, because inline lifecycle_rule is computed on AWS provider >= 4.9. The AWS provider floor rises from >= 3.76.1 to >= 4.9.0, so callers on 3.x fail at init instead of having every lifecycle rule deleted on apply. aws-cloudfront-logs-bucket keeps its own lifecycle_rules default; github-webhooks-to-s3 picks up [].
+* **databricks:** aws-s3-private-bucket's lifecycle_rules now defaults to [] and is deprecated. Lifecycle configuration is managed by the Nautilus S3 lifecycle management service.
+
+### Features
+
+* AID-254 - remove Snowflake modules ([#961](https://github.com/chanzuckerberg/cztack/issues/961)) ([5488cdd](https://github.com/chanzuckerberg/cztack/commit/5488cdd8b16afb4cfc3437bf81707fc9f1d2a1f8))
+* **aws-eks-cluster:** add opt-in rotation for the Secrets KMS key ([#957](https://github.com/chanzuckerberg/cztack/issues/957)) ([52f9d51](https://github.com/chanzuckerberg/cztack/commit/52f9d51a13bfa31da288002bbbe8989c9b51091c))
+* **aws-s3-private-bucket:** AID-244 - lifecycle_rules defaults to [] ([#960](https://github.com/chanzuckerberg/cztack/issues/960)) ([ff61fde](https://github.com/chanzuckerberg/cztack/commit/ff61fde6dd1b084bf61c6e758cd948a40a298411))
+* **databricks:** AID-149 - Databricks bucket modules create buckets with no lifecycle rule ([#959](https://github.com/chanzuckerberg/cztack/issues/959)) ([c60e8e3](https://github.com/chanzuckerberg/cztack/commit/c60e8e35954be755b5036ce78cb4082d8d8669fc))
+
 ## [0.135.3](https://github.com/chanzuckerberg/cztack/compare/v0.135.2...v0.135.3) (2026-11-20)
 
 
