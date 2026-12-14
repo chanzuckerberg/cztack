@@ -257,6 +257,10 @@ variable "addons" {
       policy        = optional(string, "upsert-only")
       sources       = optional(list(string), ["service", "ingress", "gateway-httproute"])
     }), {})
+    vpc_cni_config = optional(object({
+      warm_ip_target    = optional(number, null)
+      minimum_ip_target = optional(number, null)
+    }), {})
     cert_manager_route53_hosted_zone_arns = optional(list(string), ["arn:aws:route53:::hostedzone/*"])
     cert_manager_config = optional(any, {
       chart_version = "v1.20.2"
