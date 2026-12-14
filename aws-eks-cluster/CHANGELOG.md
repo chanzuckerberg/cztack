@@ -1,5 +1,12 @@
 # Changelog
 
+## [9.4.0](https://github.com/chanzuckerberg/cztack/compare/aws-eks-cluster-v9.3.0...aws-eks-cluster-v9.4.0) (2026-12-14)
+
+
+### Features
+
+* **aws-eks-cluster:** let clusters set the vpc-cni warm IP pool ([#962](https://github.com/chanzuckerberg/cztack/issues/962)) ([c07ac98](https://github.com/chanzuckerberg/cztack/commit/c07ac9840bbb48f4de285e61c14132a6112d4cb9))
+
 ## [9.3.0](https://github.com/chanzuckerberg/cztack/compare/aws-eks-cluster-v9.2.1...aws-eks-cluster-v9.3.0) (2026-12-10)
 
 
