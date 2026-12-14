@@ -9,6 +9,10 @@ locals {
     "/var/log/containers/scraper-collector*"
   ]
   exclude_list = distinct(concat(local.default_exclude_list, var.addons.fluentbit_exclude_paths))
+  vpc_cni_env = merge(
+    var.addons.vpc_cni_config.warm_ip_target == null ? {} : { WARM_IP_TARGET = tostring(var.addons.vpc_cni_config.warm_ip_target) },
+    var.addons.vpc_cni_config.minimum_ip_target == null ? {} : { MINIMUM_IP_TARGET = tostring(var.addons.vpc_cni_config.minimum_ip_target) },
+  )
 
   karpenter_chart_version = try(var.addons.karpenter_config.chart_version, "1.14.3")
 }
@@ -187,7 +191,7 @@ module "eks_addons" {
       most_recent              = true
       resolve_conflicts        = "OVERWRITE"
       service_account_role_arn = aws_iam_role.vpc_cni.arn
-      configuration_values = jsonencode({
+      configuration_values = jsonencode(merge({
         # AWS_PROFILE=czi-si  aws eks describe-addon-configuration --addon-name vpc-cni --addon-version v1.15.1-eksbuild.1
         livenessProbeTimeoutSeconds  = 30
         readinessProbeTimeoutSeconds = 30
@@ -205,7 +209,7 @@ module "eks_addons" {
           "prometheus.io/port"   = "61678",
           "prometheus.io/scrape" = "true"
         }
-      })
+      }, length(local.vpc_cni_env) == 0 ? {} : { env = local.vpc_cni_env }))
     }
 
     aws-ebs-csi-driver = merge(
