@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.137.1](https://github.com/chanzuckerberg/cztack/compare/v0.137.0...v0.137.1) (2026-12-16)
+
+
+### Misc
+
+* **aws-s3-private-bucket:** AID-201 - point the README example at the latest release ([#964](https://github.com/chanzuckerberg/cztack/issues/964)) ([fa80107](https://github.com/chanzuckerberg/cztack/commit/fa801074ea373f0cdab39841771b20e16cf42ad5))
+
 ## [0.137.0](https://github.com/chanzuckerberg/cztack/compare/v0.136.0...v0.137.0) (2026-12-14)
 
 

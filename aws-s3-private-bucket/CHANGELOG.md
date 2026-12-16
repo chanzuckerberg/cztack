@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/chanzuckerberg/cztack/compare/aws-s3-private-bucket-v0.2.0...aws-s3-private-bucket-v0.2.1) (2026-12-16)
+
+
+### Misc
+
+* **aws-s3-private-bucket:** AID-201 - point the README example at the latest release ([#964](https://github.com/chanzuckerberg/cztack/issues/964)) ([fa80107](https://github.com/chanzuckerberg/cztack/commit/fa801074ea373f0cdab39841771b20e16cf42ad5))
+
 ## [0.2.0](https://github.com/chanzuckerberg/cztack/compare/aws-s3-private-bucket-v0.1.2...aws-s3-private-bucket-v0.2.0) (2026-12-10)
 
 
