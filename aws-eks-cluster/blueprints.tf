@@ -270,7 +270,6 @@ module "other_addons" {
   external_secrets_ssm_parameter_arns   = []
   external_secrets_kms_key_arns         = []
   enable_fargate_fluentbit              = var.addons.enable_fargate_fluentbit
-  enable_ingress_nginx                  = var.addons.enable_ingress_nginx
   enable_kube_prometheus_stack          = var.addons.enable_kube_prometheus_stack // conflicts with rancher monitoring (prometheus-operator)
   enable_aws_efs_csi_driver             = var.addons.enable_aws_efs_csi_driver
   aws_efs_csi_driver = {

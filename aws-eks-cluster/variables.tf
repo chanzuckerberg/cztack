@@ -212,7 +212,6 @@ variable "addons" {
     enable_aws_cloudwatch_metrics       = optional(bool, false)
     enable_external_secrets             = optional(bool, false)
     enable_fargate_fluentbit            = optional(bool, false)
-    enable_ingress_nginx                = optional(bool, false)
     enable_kube_prometheus_stack        = optional(bool, false)
     enable_crossplane                   = optional(bool, false) // Deprecated, use crossplane module instead
     fluentbit_exclude_paths             = optional(list(string), [])
