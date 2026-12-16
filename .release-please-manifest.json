@@ -50,7 +50,7 @@
   "aws-redis-node": "0.1.1",
   "aws-redis-replication-group": "0.2.0",
   "aws-s3-account-public-access-block": "0.1.1",
-  "aws-s3-private-bucket": "0.2.0",
+  "aws-s3-private-bucket": "0.2.1",
   "aws-s3-public-bucket": "0.1.1",
   "aws-single-page-static-site": "0.1.0",
   "aws-sns-lambda": "0.1.0",
@@ -71,5 +71,5 @@
   "kms-okta-app": "0.1.0",
   "okta-m2m-client-credentials-app": "0.2.1",
   "tfe-management": "3.2.4",
-  ".": "0.137.0"
+  ".": "0.137.1"
 }
