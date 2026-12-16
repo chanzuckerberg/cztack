@@ -4,9 +4,11 @@ This module creates a bucket indented for non-public traffic. It can be made pub
 
 ## Example
 
+Use the latest release in `ref=`, not the ref an existing bucket pins. Before `v0.136.0` this module adds a default lifecycle rule (`tf-s3-lifecycle-*`); since then it adds none, and the Nautilus S3 lifecycle management service (LMS) manages bucket lifecycle. Find the latest release with `gh release list --repo chanzuckerberg/cztack --exclude-drafts --json tagName --jq '[.[].tagName | select(startswith("v"))][0]'`.
+
 ```hcl
 module "s3-bucket" {
-  source      = "github.com/chanzuckerberg/cztack//aws-s3-private-bucket?ref=v0.43.1"
+  source      = "github.com/chanzuckerberg/cztack//aws-s3-private-bucket?ref=v0.137.0"
   bucket_name = "..."
   env         = var.env
   owner       = var.owner
